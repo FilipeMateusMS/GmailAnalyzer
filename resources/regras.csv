@@ -1,0 +1,3 @@
+id,ativo,acao,regexToBody,regexToAssunto,emailsInclusosDaAcao,emailsExcluidosDaAcao,etiqueta,arquivar,favoritar,prioridade,descricao,incluirNoRelatorio,nomeNoRelatorio
+DEMO-001,true,ENVIAR_PARA_ETIQUETA,,\[DEMO GmailAnalyzer\],demo.sender@example.com,,DEMO_GMAIL_ANALYZER,false,false,10,Regra demonstrativa para mensagens de teste,true,Demonstração
+DEMO-002,false,DELETAR,\bnewsletter\b,,demo.news@example.com,,DELETAR,true,false,20,Exemplo inativo de regra de deleção,false,Deleção demonstrativa
