@@ -4,9 +4,11 @@
  * CONFIGURAÇÃO INICIAL:
  * 1. Preencha CONFIG.emailRelatorio.
  * 2. Execute inicializarAplicacao() uma vez e autorize as permissões.
- * 3. Cadastre suas regras na aba Regras da planilha criada.
- * 4. Execute configurarGatilhoDiario() para agendar às 16h.
- * 5. Execute processarEmails() para testar.
+ * 3. A inicialização cadastra uma regra demonstrativa na aba Regras.
+ *    Você também pode importar resources/regras.csv para preencher/substituir exemplos.
+ * 4. Substitua o e-mail demonstrativo em CONFIG.emailRelatorio.
+ * 5. Execute configurarGatilhoDiario() para agendar às 16h.
+ * 6. Execute processarEmails() para testar.
  *
  * Segurança: DELETAR aplica a etiqueta DELETAR, arquiva e registra na aba Delecao.
  * Não move mensagens para a lixeira nem faz exclusão definitiva automaticamente.
@@ -60,6 +62,18 @@ function inicializarAplicacao() {
       sheet.getRange(1, 1, 1, ABAS[nome].length).setFontWeight('bold');
     }
   });
+
+  // Inclui uma regra segura de demonstração somente se a aba estiver vazia.
+  // Ela só corresponde a mensagens cujo assunto contenha "[DEMO GmailAnalyzer]".
+  const abaRegras = ss.getSheetByName('Regras');
+  if (abaRegras.getLastRow() === 1) {
+    abaRegras.appendRow([
+      'DEMO-001', true, 'ENVIAR_PARA_ETIQUETA', '', '\\[DEMO GmailAnalyzer\\]',
+      'demo.sender@example.com', '', 'DEMO_GMAIL_ANALYZER',
+      false, false, 10, 'Regra demonstrativa: etiquetar mensagens de teste',
+      true, 'Demonstração'
+    ]);
+  }
 
   [CONFIG.etiquetaProcessados, CONFIG.etiquetaRelatorios, CONFIG.etiquetaDeletar]
     .forEach(obterOuCriarEtiqueta_);
