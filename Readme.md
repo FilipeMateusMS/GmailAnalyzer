@@ -157,9 +157,9 @@ A implementação atual está concentrada em `main.gs`. Os modelos de arquivos a
 
 - `config.example.json`: referência dos parâmetros do objeto `CONFIG` em `main.gs`.
 - `regras.csv`: modelo de regras com uma regra de demonstração ativa e uma regra de deleção inativa.
-- `links.csv`, `delecao.csv` e `execucoes.csv`: modelos das tabelas de apoio.
+- `links.csv` e `delecao.csv`: modelos das tabelas de apoio.
 
-Os arquivos em `resources/` são modelos para consulta/importação manual; o Google Apps Script não carrega automaticamente arquivos da pasta do GitHub. Ao executar `inicializarAplicacao()`, o código cria uma planilha no Google Drive com as abas necessárias e insere uma regra demonstrativa se a aba `Regras` estiver vazia.
+Os arquivos em `resources/` são modelos para consulta/importação manual; o Google Apps Script não carrega automaticamente arquivos da pasta do GitHub. Ao executar `inicializarAplicacao()`, o código cria uma planilha no Google Drive com as abas `Regras`, `Links` e `Delecao`, e insere uma regra demonstrativa se a aba `Regras` estiver vazia. O histórico da execução não é gravado em uma aba: a auditoria é feita exclusivamente pelo relatório enviado por e-mail.
 
 Antes de executar o processamento, informe um endereço real em `CONFIG.emailRelatorio`. Os endereços `example.com`, IDs e registros com prefixo `DEMO` são fictícios. Para testar a regra demonstrativa, ajuste o remetente na aba `Regras` para um endereço que você controla e envie uma mensagem com `[DEMO GmailAnalyzer]` no assunto.
 
