@@ -34,9 +34,7 @@ const ABAS = {
     'incluirNoRelatorio', 'nomeNoRelatorio'],
   Links: ['id', 'link', 'ativo', 'remetente', 'linkGmail',
     'dataUltimoEnvio', 'dataPrimeiroEnvio', 'emailId'],
-  Delecao: ['dataNaLixeira', 'emailId', 'remetente', 'assunto', 'linkGmail', 'status'],
-  Execucoes: ['dataExecucao', 'analisadas', 'processadas', 'etiquetadas',
-    'arquivadas', 'marcadasParaDelecao', 'erros', 'resumo']
+  Delecao: ['dataNaLixeira', 'emailId', 'remetente', 'assunto', 'linkGmail', 'status']
 };
 
 /** Cria a planilha de dados e suas abas. Execute uma única vez. */
@@ -158,15 +156,10 @@ function processarEmails() {
     }
   } catch (e) {
     stats.erros.push('Falha geral: ' + erroTexto_(e));
-    Logger.log(e.stack || e);
   } finally {
-    try { registrarExecucao_(stats); }
-    catch (e) { Logger.log('Erro ao registrar execução: ' + erroTexto_(e)); }
     try { enviarRelatorio_(inicio, stats); }
-    catch (e) { Logger.log('Erro ao enviar relatório: ' + erroTexto_(e)); }
+    catch (e) { stats.erros.push('Erro ao enviar relatório: ' + erroTexto_(e)); }
   }
-
-  Logger.log(JSON.stringify(stats));
   return stats;
 }
 
@@ -394,13 +387,6 @@ function enviarRelatorio_(inicio, s) {
     ' subject:"' + assunto.replace(/"/g, '') + '"';
   const enviados = GmailApp.search(query, 0, 5);
   if (enviados.length) enviados[0].addLabel(obterOuCriarEtiqueta_(CONFIG.etiquetaRelatorios));
-}
-
-function registrarExecucao_(s) {
-  const sheet = obterPlanilha_().getSheetByName('Execucoes');
-  sheet.appendRow([new Date(), s.analisadas, s.processadas, s.etiquetadas,
-    s.arquivadas, s.marcadasParaDelecao, s.erros.length,
-    s.erros.join(' | ').substring(0, 45000)]);
 }
 
 /* ------------------------------ Auxiliares ------------------------------ */
