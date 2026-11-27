@@ -1,0 +1,2 @@
+id,link,ativo,remetente,linkGmail,dataUltimoEnvio,dataPrimeiroEnvio,emailId
+DEMO-LINK-001,https://example.com/demo,true,Demo Sender <demo.sender@example.com>,https://mail.google.com/mail/u/0/#all/DEMO_MESSAGE_ID,2026-01-15T10:30:00-03:00,2026-01-15T10:30:00-03:00,DEMO_MESSAGE_ID
