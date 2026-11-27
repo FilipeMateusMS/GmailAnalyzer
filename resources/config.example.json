@@ -1,0 +1,9 @@
+{
+  "maxEmailProcessados": 100,
+  "emailRelatorio": "relatorios@example.com",
+  "etiquetaRelatorios": "RELATORIOS",
+  "etiquetaProcessados": "Processado",
+  "etiquetaDeletar": "DELETAR",
+  "timezone": "America/Sao_Paulo",
+  "horarioExecucao": 16
+}
